@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Odoo 19.0 Community",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/odoo-bin",
+            "args": [
+                "--addons-path=${workspaceFolder}/addons,${workspaceFolder}/custom_addons",
+                "--db_host=localhost",
+                "--db_port=5432",
+                "--db_user=odoo",
+                "--db_password=odoo",
+                "-d", "odoo19_dev",
+                "--dev=reload,xml"
+            ],
+            "python": "${workspaceFolder}/venv/bin/python",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Odoo 19.0 - Update Module",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/odoo-bin",
+            "args": [
+                "--addons-path=${workspaceFolder}/addons,${workspaceFolder}/custom_addons",
+                "--db_host=localhost",
+                "--db_port=5432",
+                "--db_user=odoo",
+                "--db_password=odoo",
+                "-d", "odoo19_dev",
+                "-u", "${input:moduleToUpdate}",
+                "--stop-after-init"
+            ],
+            "python": "${workspaceFolder}/venv/bin/python",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ],
+    "inputs": [
+        {
+            "id": "moduleToUpdate",
+            "type": "promptString",
+            "description": "Module technical name to update (e.g., peterfrt_pos_custom)"
+        }
+    ]
+}
